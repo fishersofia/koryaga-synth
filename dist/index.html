@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Коряга</title>
+  <link rel="stylesheet" href="./style.css?v=untitled">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main id="lab">
+    <section id="stage" aria-label="Трёхмерная коряга-синтезатор">
+      <video id="room" autoplay playsinline muted hidden></video>
+      <header class="masthead">
+        <div class="scene-controls">
+          <button type="button" id="camera" aria-label="Камера" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <g class="camera-open"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.3"/></g>
+              <path class="camera-close" d="m6 6 12 12M18 6 6 18"/>
+            </svg>
+          </button>
+          <div class="zoom-controls" id="zoom" hidden>
+            <button type="button" id="zoom-in" aria-label="Приблизить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+            <button type="button" id="zoom-out" aria-label="Отдалить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          </div>
+        </div>
+      </header>
+      <div id="canvas-host"></div>
+      <div id="placement" hidden>
+        <button id="place" type="button" aria-label="Поставить здесь"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg></button>
+        <input id="scale" type="range" min="52" max="165" value="100" aria-label="Размер коряги">
+      </div>
+      <div id="accessible-controls" aria-label="Клавиши и кнопки коряги"></div>
+      <p id="status" class="sr-only" role="status"></p>
+      <p id="scene-help" class="sr-only" aria-live="polite">Загружаю 3D-модель.</p>
+    </section>
+  </main>
+</body>
+</html>
