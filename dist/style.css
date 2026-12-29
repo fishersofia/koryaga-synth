@@ -1,57 +1,237 @@
 :root {
-  font: 16px/1.35 "Helvetica Neue", Arial, sans-serif;
+  font:
+    16px/1.35 'Helvetica Neue',
+    Arial,
+    sans-serif;
   color: #eee;
   background: #000;
   color-scheme: dark;
 }
-* { box-sizing: border-box; }
-body, p { margin: 0; }
-[hidden] { display: none !important; }
-button, input { font: inherit; }
-button { color: inherit; cursor: pointer; touch-action: manipulation; }
-button:focus-visible, input:focus-visible { outline: 2px solid #9eff68; outline-offset: 3px; }
-button:disabled { opacity: .46; cursor: progress; }
-#lab, #stage { min-height: 100svh; }
-#stage { position: relative; overflow: hidden; isolation: isolate; background: #000; }
+* {
+  box-sizing: border-box;
+}
+body,
+p {
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #9eff68;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.46;
+  cursor: progress;
+}
+#lab,
+#stage {
+  min-height: 100svh;
+}
+#stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+}
 #lab:not(.camera-on):not(.xr-active) #stage {
   background: #000 url('./assets/bionic-workbench-blue.jpg') center 55% / cover no-repeat;
 }
-#room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
-#canvas-host, #canvas-host canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-#canvas-host canvas { touch-action: none; cursor: grab; }
-.masthead { position: absolute; z-index: 3; inset: calc(26px + env(safe-area-inset-top)) max(22px, 5vw) auto;
-  display: flex; align-items: flex-start; justify-content: flex-end; gap: 12px; pointer-events: none; }
-.scene-controls { pointer-events: auto; display: flex; align-items: flex-start; gap: 8px; }
-.zoom-controls { display: grid; gap: 4px; }
-.scene-controls button, #placement button {
-  display: grid; place-items: center; width: 42px; height: 42px; padding: 8px;
-  color: #dce5e1; border: 1px solid #4d5755; border-radius: 50%; background: #0b100de8;
+#room {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
 }
-.scene-controls svg, #placement svg { width: 100%; height: 100%; }
-.scene-controls button:hover, #placement button:hover { color: #b1ff8a; border-color: #9bc994; }
-#camera .camera-close, #camera[data-active] .camera-open { display: none; }
-#camera[data-active] .camera-close { display: inline; }
-#camera[data-error] { border-color: #e4866a; color: #e4866a; }
+#canvas-host,
+#canvas-host canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#canvas-host canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.masthead {
+  position: absolute;
+  z-index: 3;
+  inset: calc(26px + env(safe-area-inset-top)) max(22px, 5vw) auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+.scene-controls {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.scene-controls button,
+#placement button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  color: #dce5e1;
+  border: 1px solid #4d5755;
+  border-radius: 50%;
+  background: #0b100de8;
+}
+.scene-controls svg,
+#placement svg {
+  width: 100%;
+  height: 100%;
+}
+.scene-controls button:hover,
+#placement button:hover {
+  color: #b1ff8a;
+  border-color: #9bc994;
+}
+#camera .camera-close,
+#camera[data-active] .camera-open {
+  display: none;
+}
+#camera[data-active] .camera-close {
+  display: inline;
+}
+#camera[data-error] {
+  border-color: #e4866a;
+  color: #e4866a;
+}
 #placement {
-  position: absolute; inset: auto max(18px, 5vw) max(40px,calc(env(safe-area-inset-bottom) + 35px));
-  z-index: 3; display: flex; align-items: center; justify-content: center; gap: 11px;
+  position: absolute;
+  inset: auto max(18px, 5vw) max(40px, calc(env(safe-area-inset-bottom) + 35px));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
 }
-#placement input { width: 110px; accent-color: #9cff73; }
-.sr-only, #accessible-controls {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); top: 0; left: 0;
+#placement input {
+  width: 110px;
+  accent-color: #9cff73;
 }
-#accessible-controls:focus-within, #stage.fallback #accessible-controls {
-  z-index: 4; inset: 27% max(14px,6vw) auto; width: auto; height: auto; overflow: visible; clip-path: none; display: flex;
-  flex-wrap: wrap; gap: 6px; background: #0c100e; padding: 12px; border: 1px solid #5b6863; border-radius: 5px;
+.sr-only,
+#accessible-controls {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  top: 0;
+  left: 0;
 }
-#accessible-controls button { border: 1px solid #667475; border-radius: 4px; background: #212a27; min-width: 24px; min-height: 24px; }
-#accessible-controls button[data-key] { min-width: 23px; height: 43px; background: #acb7b9; }
-#accessible-controls button[data-key=black] { background: #101413; }
-#accessible-controls button[aria-pressed=true] { border-color: #a4ff6c; }
-#lab.camera-on #stage { background: #000; }
-#lab.xr-active, #lab.xr-active #stage, #lab:xr-overlay { background: transparent; }
-#lab.xr-active #canvas-host { visibility: hidden; pointer-events: none; }
+#accessible-controls:focus-within,
+#stage.fallback #accessible-controls {
+  z-index: 4;
+  inset: 27% max(14px, 6vw) auto;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: #0c100e;
+  padding: 12px;
+  border: 1px solid #5b6863;
+  border-radius: 5px;
+}
+#accessible-controls button {
+  border: 1px solid #667475;
+  border-radius: 4px;
+  background: #212a27;
+  min-width: 24px;
+  min-height: 24px;
+}
+#accessible-controls button[data-key] {
+  min-width: 23px;
+  height: 43px;
+  background: #acb7b9;
+}
+#accessible-controls button[data-key='black'] {
+  background: #101413;
+}
+#accessible-controls button[aria-pressed='true'] {
+  border-color: #a4ff6c;
+}
+#lab.camera-on #stage {
+  background: #000;
+}
+#lab.xr-active,
+#lab.xr-active #stage,
+#lab:xr-overlay {
+  background: transparent;
+}
+#lab.xr-active #canvas-host {
+  visibility: hidden;
+  pointer-events: none;
+}
 @media (max-width: 700px) {
-  .masthead { inset: calc(14px + env(safe-area-inset-top)) 15px auto; }
-  .scene-controls button, #placement button { width: 38px; height: 38px; }
+  .masthead {
+    inset: calc(14px + env(safe-area-inset-top)) 15px auto;
+  }
+  .scene-controls button,
+  #placement button {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Only a transient hover readout; all controls are physical 3D components. */
+#control-tip {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  color: #ccd8d1;
+  background: #101715da;
+  border: 1px solid #53615b;
+  padding: 6px 10px;
+  font:
+    11px/1.3 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  white-space: nowrap;
+}
+#accessible-controls input,
+#accessible-controls select {
+  max-width: 90px;
+  color: #dce5e1;
+  background: #17201b;
+}
+@media (max-width: 700px) {
+  #control-tip {
+    max-width: calc(100vw - 20px);
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Keep the selected black backdrop and scan in the same proportions. */
+@media (min-aspect-ratio: 4/3) and (max-aspect-ratio: 2/1) {
+  #lab:not(.camera-on):not(.xr-active) #stage {
+    background-size: 100% 100%;
+  }
 }

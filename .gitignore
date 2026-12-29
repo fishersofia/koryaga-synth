@@ -1,3 +1,5 @@
 .DS_Store
+.openai/
 *.tmp
 *.tmp.html
+node_modules/
